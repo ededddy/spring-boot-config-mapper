@@ -1,85 +1,99 @@
-import { Button } from "@/components/ui/button";
-import { Textarea } from "@/components/ui/textarea";
 import { createFileRoute } from "@tanstack/react-router";
 import { X } from "lucide-react";
 import { useEffect, useState } from "react";
-import { convertYamlToEnv } from "@/lib/yamlToEnvConverter";
+import { Button } from "@/components/ui/button";
+import { Textarea } from "@/components/ui/textarea";
 import { envConfigToString } from "@/lib/envConfigToString";
+import { convertYamlToEnv } from "@/lib/yamlToEnvConverter";
 
 export const Route = createFileRoute("/")({ component: App });
 
 function App() {
-  const [ymlConfig, setYmlConfig] = useState("");
-  const [envConfig, setEnvConfig] = useState("");
+    const [ymlConfig, setYmlConfig] = useState("");
+    const [envConfig, setEnvConfig] = useState("");
 
-  useEffect(() => {
-    if (!ymlConfig) {
-      setEnvConfig("");
-      return;
-    }
-    const flattenedConfig = convertYamlToEnv(ymlConfig);
-    const checkError = flattenedConfig as { error: boolean; message: string };
+    useEffect(() => {
+        if (!ymlConfig) {
+            setEnvConfig("");
+            return;
+        }
+        const flattenedConfig = convertYamlToEnv(ymlConfig);
+        const checkError = flattenedConfig as {
+            error: boolean;
+            message: string;
+        };
+        console.log(checkError);
 
-    if (checkError.error) {
-      setEnvConfig(checkError.message);
-      return;
-    }
+        if (checkError.error) {
+            setEnvConfig(checkError.message);
+            return;
+        }
 
-    setEnvConfig(envConfigToString(flattenedConfig));
-  }, [ymlConfig]);
+        setEnvConfig(envConfigToString(flattenedConfig));
+    }, [ymlConfig]);
 
-  return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-950 via-gray-900 to-gray-950">
-      <div className="mx-auto max-w-7xl px-4 py-8">
-        {/* Header */}
-        <div className="mb-8">
-          <h1 className="text-4xl font-bold text-white mb-2">Spring Boot Config Mapper</h1>
-          <p className="text-gray-400">Convert your YAML configuration to environment variables</p>
-        </div>
+    return (
+        <div className="min-h-screen bg-gradient-to-br from-gray-950 via-gray-900 to-gray-950">
+            <div className="mx-auto max-w-7xl px-4 py-8">
+                {/* Header */}
+                <div className="mb-8">
+                    <h1 className="text-4xl font-bold text-white mb-2">
+                        Spring Boot Config Mapper
+                    </h1>
+                    <p className="text-gray-400">
+                        Convert your YAML configuration to environment variables
+                    </p>
+                </div>
 
-        {/* Main Content */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 h-[600px]">
-          {/* Input Section */}
-          <div className="flex flex-col">
-            <div className="flex items-center justify-between mb-3">
-              <label htmlFor="yml-config" className="text-sm font-semibold text-gray-300">
-                YAML Input
-              </label>
-              <Button
-                size="sm"
-                variant="ghost"
-                aria-label="Clear input"
-                className="h-8 w-8 p-0 hover:bg-red-500/10 hover:text-red-400"
-                onClick={() => setYmlConfig("")}
-                title="Clear"
-              >
-                <X className="h-4 w-4" />
-              </Button>
+                {/* Main Content */}
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 h-[600px]">
+                    {/* Input Section */}
+                    <div className="flex flex-col">
+                        <div className="flex items-center justify-between mb-3">
+                            <label
+                                htmlFor="yml-config"
+                                className="text-sm font-semibold text-gray-300"
+                            >
+                                YAML Input
+                            </label>
+                            <Button
+                                size="sm"
+                                variant="ghost"
+                                aria-label="Clear input"
+                                className="h-8 w-8 p-0 hover:bg-red-500/10 hover:text-red-400"
+                                onClick={() => setYmlConfig("")}
+                                title="Clear"
+                            >
+                                <X className="h-4 w-4" />
+                            </Button>
+                        </div>
+                        <Textarea
+                            id={"yml-config"}
+                            className="flex-1 text-sm text-gray-100 bg-gray-800/50 border border-gray-700 rounded-lg shadow-sm hover:border-gray-600 focus:border-blue-500 focus:bg-gray-800 focus:shadow-md transition-all resize-none"
+                            placeholder="Paste your Spring Boot YAML configuration here..."
+                            value={ymlConfig}
+                            onChange={(e) => setYmlConfig(e.target.value)}
+                        />
+                    </div>
+
+                    {/* Output Section */}
+                    <div className="flex flex-col">
+                        <label
+                            htmlFor="env-config"
+                            className="text-sm font-semibold text-gray-300 mb-3"
+                        >
+                            Environment Variables
+                        </label>
+                        <Textarea
+                            id={"env-config"}
+                            className="flex-1 text-sm text-gray-100 bg-gray-800/50 border border-gray-700 rounded-lg shadow-sm hover:border-gray-600 focus:border-blue-500 focus:bg-gray-800 focus:shadow-md transition-all resize-none"
+                            placeholder="Your .env configuration will appear here..."
+                            value={envConfig}
+                            readOnly
+                        />
+                    </div>
+                </div>
             </div>
-            <Textarea
-              id="yml-config"
-              className="flex-1 text-sm text-gray-100 bg-gray-800/50 border border-gray-700 rounded-lg shadow-sm hover:border-gray-600 focus:border-blue-500 focus:bg-gray-800 focus:shadow-md transition-all resize-none"
-              placeholder="Paste your Spring Boot YAML configuration here..."
-              value={ymlConfig}
-              onChange={(e) => setYmlConfig(e.target.value)}
-            />
-          </div>
-
-          {/* Output Section */}
-          <div className="flex flex-col">
-            <label htmlFor="env-config" className="text-sm font-semibold text-gray-300 mb-3">
-              Environment Variables
-            </label>
-            <Textarea
-              id="env-config"
-              className="flex-1 text-sm text-gray-100 bg-gray-800/50 border border-gray-700 rounded-lg shadow-sm hover:border-gray-600 focus:border-blue-500 focus:bg-gray-800 focus:shadow-md transition-all resize-none"
-              placeholder="Your .env configuration will appear here..."
-              value={envConfig}
-              readOnly
-            />
-          </div>
         </div>
-      </div>
-    </div>
-  );
+    );
 }
