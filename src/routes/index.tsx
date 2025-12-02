@@ -33,8 +33,8 @@ function App() {
     }, [ymlConfig]);
 
     return (
-        <div className="min-h-screen bg-gradient-to-br from-gray-950 via-gray-900 to-gray-950">
-            <div className="mx-auto max-w-7xl px-4 py-8">
+        <div className="min-h-screen bg-gradient-to-br from-gray-950 via-gray-900 to-gray-950 flex flex-col">
+            <div className="mx-auto max-w-7xl px-4 py-8 w-full flex flex-col flex-1">
                 {/* Header */}
                 <div className="mb-8">
                     <h1 className="text-4xl font-bold text-white mb-2">
@@ -46,7 +46,7 @@ function App() {
                 </div>
 
                 {/* Main Content */}
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 h-[600px]">
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 flex-1 overflow-hidden">
                     {/* Input Section */}
                     <div className="flex flex-col">
                         <div className="flex items-center justify-between mb-3">
@@ -68,7 +68,7 @@ function App() {
                         </div>
                         <Textarea
                             id={"yml-config"}
-                            className="flex-1 text-sm text-gray-100 bg-gray-800/50 border border-gray-700 rounded-lg shadow-sm hover:border-gray-600 focus:border-blue-500 focus:bg-gray-800 focus:shadow-md transition-all resize-none"
+                            className="flex-1 text-sm text-gray-100 bg-gray-800/50 border border-gray-700 rounded-lg shadow-sm hover:border-gray-600 focus:border-blue-500 focus:bg-gray-800 focus:shadow-md transition-all resize-none overflow-y-auto"
                             placeholder="Paste your Spring Boot YAML configuration here..."
                             value={ymlConfig}
                             onChange={(e) => setYmlConfig(e.target.value)}
@@ -88,12 +88,34 @@ function App() {
                         </div>
                         <Textarea
                             id={"env-config"}
-                            className="flex-1 text-sm text-gray-100 bg-gray-800/50 border border-gray-700 rounded-lg shadow-sm hover:border-gray-600 focus:border-blue-500 focus:bg-gray-800 focus:shadow-md transition-all resize-none"
+                            className="flex-1 text-sm text-gray-100 bg-gray-800/50 border border-gray-700 rounded-lg shadow-sm hover:border-gray-600 focus:border-blue-500 focus:bg-gray-800 focus:shadow-md transition-all resize-none overflow-y-auto"
                             placeholder="Your .env configuration will appear here..."
                             value={envConfig}
                             readOnly
                         />
                     </div>
+                </div>
+
+                {/* Footer */}
+                <div className="mt-8 pt-8 border-t border-gray-700 text-center">
+                    <a
+                        className="text-sm text-gray-400"
+                        href="https://tanstack.com/start/latest"
+                    >
+                        Built with{" "}
+                        <span className="text-blue-400">@tanstack/start</span>
+                    </a>
+                    <p className="text-xs text-gray-500 mt-2">
+                        Made by{" "}
+                        <a
+                            href="https://github.com/ededddy"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="text-blue-400 hover:underline"
+                        >
+                            ededddy
+                        </a>
+                    </p>
                 </div>
             </div>
         </div>
