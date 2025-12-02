@@ -58,13 +58,12 @@ function App() {
                             </label>
                             <Button
                                 size="sm"
-                                variant="ghost"
+                                variant="outline"
                                 aria-label="Clear input"
-                                className="h-8 w-8 p-0 hover:bg-red-500/10 hover:text-red-400"
+                                className="h-8 px-3 text-xs hover:bg-red-500/20 hover:text-red-400 hover:border-red-500 rounded-full corner-squricle"
                                 onClick={() => setYmlConfig("")}
-                                title="Clear"
                             >
-                                <X className="h-4 w-4" />
+                                <X className="h-3 w-3 mr-1" />
                             </Button>
                         </div>
                         <Textarea
@@ -78,12 +77,15 @@ function App() {
 
                     {/* Output Section */}
                     <div className="flex flex-col">
-                        <label
-                            htmlFor="env-config"
-                            className="text-sm font-semibold text-gray-300 mb-3"
-                        >
-                            Environment Variables
-                        </label>
+                        <div className="flex items-center justify-between mb-3">
+                            <label
+                                htmlFor="env-config"
+                                className="text-sm font-semibold text-gray-300"
+                            >
+                                Environment Variables
+                            </label>
+                            <div className="h-8 w-24" />
+                        </div>
                         <Textarea
                             id={"env-config"}
                             className="flex-1 text-sm text-gray-100 bg-gray-800/50 border border-gray-700 rounded-lg shadow-sm hover:border-gray-600 focus:border-blue-500 focus:bg-gray-800 focus:shadow-md transition-all resize-none"
